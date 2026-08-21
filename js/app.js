@@ -53,6 +53,116 @@ const buses = [
         feature: [
             'Aire Acondicionado', 'Wifi', 'USB', 'Asientos Reclinables'
         ]
+    },
+    {
+        id: 'BUS-006',
+        name: 'Setra S 517 HD',
+        type: 'Lujo',
+        seats: 44,
+        price: 9200,
+        status: 'available',
+        feature: [
+            'Aire Acondicionado', 'Wifi', 'USB', 'Baño', 'Asientos Reclinables', 'Pantalla LED'
+        ]
+    },
+    {
+        id: 'BUS-007',
+        name: 'Volvo B270F',
+        type: 'Estándar',
+        seats: 42,
+        price: 3000,
+        status: 'available',
+        feature: [
+            'Aire Acondicionado', 'USB'
+        ]
+    },
+    {
+        id: 'BUS-008',
+        name: 'Mercedes Sprinter',
+        type: 'Ejecutivo',
+        seats: 20,
+        price: 5300,
+        status: 'unavailable',
+        feature: [
+            'Aire Acondicionado', 'Wifi', 'USB'
+        ]
+    },
+    {
+        id: 'BUS-009',
+        name: 'Scania Touring',
+        type: 'Lujo',
+        seats: 38,
+        price: 8800,
+        status: 'available',
+        feature: [
+            'Aire Acondicionado', 'Wifi', 'USB', 'Baño', 'Asientos Reclinables'
+        ]
+    },
+    {
+        id: 'BUS-010',
+        name: 'Iveco Daily',
+        type: 'Ejecutivo',
+        seats: 18,
+        price: 4900,
+        status: 'available',
+        feature: [
+            'Aire Acondicionado', 'Wifi', 'USB', 'Asientos Reclinables'
+        ]
+    },
+    {
+        id: 'BUS-011',
+        name: 'Marcopolo Paradiso',
+        type: 'Lujo',
+        seats: 46,
+        price: 9500,
+        status: 'maintenance',
+        feature: [
+            'Aire Acondicionado', 'Wifi', 'USB', 'Baño', 'Asientos Reclinables', 'Pantalla LED'
+        ]
+    },
+    {
+        id: 'BUS-012',
+        name: 'Scania K360',
+        type: 'Estándar',
+        seats: 45,
+        price: 3100,
+        status: 'available',
+        feature: [
+            'Aire Acondicionado', 'USB'
+        ]
+    },
+    {
+        id: 'BUS-013',
+        name: 'Volvo 9800',
+        type: 'Lujo',
+        seats: 40,
+        price: 8600,
+        status: 'unavailable',
+        feature: [
+            'Aire Acondicionado', 'Wifi', 'USB', 'Baño', 'Asientos Reclinables'
+        ]
+    },
+    {
+        id: 'BUS-014',
+        name: 'Mercedes Sprinter',
+        type: 'Ejecutivo',
+        seats: 15,
+        price: 4700,
+        status: 'available',
+        feature: [
+            'Aire Acondicionado', 'Wifi', 'USB', 'Pantalla LED'
+        ]
+    },
+    {
+        id: 'BUS-015',
+        name: 'Iveco Daily',
+        type: 'Estándar',
+        seats: 30,
+        price: 2900,
+        status: 'available',
+        feature: [
+            'Aire Acondicionado', 'USB'
+        ]
     }
 ]
 
