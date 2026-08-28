@@ -1,175 +1,51 @@
-const buses = [
-    {
-        id: 'BUS-001',
-        name: 'Mercedes Sprinter',
-        type: 'Ejecutivo',
-        seats: 20,
-        price: 5500,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB'
-        ]
-    },
-    {
-        id: 'BUS-002',
-        name: 'Volvo 9800',
-        type: 'Lujo',
-        seats: 40,
-        price: 8500,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB', 'Baño', 'Asientos Reclinables'
-        ]
-    },
-    {
-        id: 'BUS-003',
-        name: 'Mercedes Sprinter',
-        type: 'Ejecutivo',
-        seats: 15,
-        price: 4800,
-        status: 'unavailable',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB', 'Pantalla LED'
-        ]
-    },
-    {
-        id: 'BUS-004',
-        name: 'Scania K360',
-        type: 'Estándar',
-        seats: 45,
-        price: 3200,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'USB'
-        ]
-    },
-    {
-        id: 'BUS-005',
-        name: 'Iveco Daily',
-        type: 'Ejecutivo',
-        seats: 18,
-        price: 5000,
-        status: 'maintenance',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB', 'Asientos Reclinables'
-        ]
-    },
-    {
-        id: 'BUS-006',
-        name: 'Setra S 517 HD',
-        type: 'Lujo',
-        seats: 44,
-        price: 9200,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB', 'Baño', 'Asientos Reclinables', 'Pantalla LED'
-        ]
-    },
-    {
-        id: 'BUS-007',
-        name: 'Volvo B270F',
-        type: 'Estándar',
-        seats: 42,
-        price: 3000,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'USB'
-        ]
-    },
-    {
-        id: 'BUS-008',
-        name: 'Mercedes Sprinter',
-        type: 'Ejecutivo',
-        seats: 20,
-        price: 5300,
-        status: 'unavailable',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB'
-        ]
-    },
-    {
-        id: 'BUS-009',
-        name: 'Scania Touring',
-        type: 'Lujo',
-        seats: 38,
-        price: 8800,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB', 'Baño', 'Asientos Reclinables'
-        ]
-    },
-    {
-        id: 'BUS-010',
-        name: 'Iveco Daily',
-        type: 'Ejecutivo',
-        seats: 18,
-        price: 4900,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB', 'Asientos Reclinables'
-        ]
-    },
-    {
-        id: 'BUS-011',
-        name: 'Marcopolo Paradiso',
-        type: 'Lujo',
-        seats: 46,
-        price: 9500,
-        status: 'maintenance',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB', 'Baño', 'Asientos Reclinables', 'Pantalla LED'
-        ]
-    },
-    {
-        id: 'BUS-012',
-        name: 'Scania K360',
-        type: 'Estándar',
-        seats: 45,
-        price: 3100,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'USB'
-        ]
-    },
-    {
-        id: 'BUS-013',
-        name: 'Volvo 9800',
-        type: 'Lujo',
-        seats: 40,
-        price: 8600,
-        status: 'unavailable',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB', 'Baño', 'Asientos Reclinables'
-        ]
-    },
-    {
-        id: 'BUS-014',
-        name: 'Mercedes Sprinter',
-        type: 'Ejecutivo',
-        seats: 15,
-        price: 4700,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'Wifi', 'USB', 'Pantalla LED'
-        ]
-    },
-    {
-        id: 'BUS-015',
-        name: 'Iveco Daily',
-        type: 'Estándar',
-        seats: 30,
-        price: 2900,
-        status: 'available',
-        feature: [
-            'Aire Acondicionado', 'USB'
-        ]
-    }
-]
+import { getBuses } from './buses.js'
+import { getRoutes } from './routes.js'
+
+let buses = []
+let routes = []
+let selectedBus = null
+let selectedRoute = null
+
+// Variables nuevas del form 
+const searchForm = document.querySelector('#search-form')
+const routeSelect = document.querySelector('#route')
+const travelDateInput = document.querySelector('#travel-date')
+const passengersInput = document.querySelector('#passengers')
+
+const statusMessage = document.querySelector('#status-message')
 
 const busContainer = document.querySelector('#bus-container')
 const busCount = document.querySelector('#bus-count')
 const selectionSection = document.querySelector('#selection-section')
 const selectedBusContainer = document.querySelector('#selected-bus')
+
+// Funciones Nuevas 
+const setMinimumDate = () => {
+    const today = new Date().toISOString().split('T')[0]
+
+    travelDateInput.min = today
+}
+
+const renderRoutes = () => {
+    routeSelect.innerHTML = `
+    <option value="">
+        Selecciona una ruta
+    </option>
+    `
+
+    routes.forEach(route => {
+        routeSelect.innerHTML +=
+            `
+            <option value="${route.id}">
+            ${route.origin}
+            ⮕
+            ${route.destination}
+            </option>
+        `
+    })
+}
+
+//Fin Funciones Nuevas 
 
 const formatCurrency = value => {
     return new Intl.NumberFormat("es-MX", {
@@ -187,9 +63,23 @@ const buildFeature = features => {
     ).join('')
 }
 
-const renderBuses = () => {
-    busCount.textContent = `${buses.length} unidades`
-    busContainer.innerHTML = buses.map(
+const renderBuses = busList => {
+    // Queda Igual
+    busCount.textContent = `${busList.length} unidades`
+
+    //Fucion nueva 
+    if (busList.length === 0) {
+        busContainer.innerHTML = ''
+        statusMessage.className = 'alert alert-warning'
+        statusMessage.textContent = 'No existen autobuses con capacidad suficiente'
+        return
+    }
+
+    statusMessage.className = 'alert alert-success'
+    statusMessage.textContent = `Encontramos ${busList.length} opcion(es)`
+    //
+
+    busContainer.innerHTML = busList.map(
         bus => `
                     <div class= "col-md-6 col-lg-4">
                 <article class="card bus-card shadow-sm h-100">
@@ -202,26 +92,26 @@ const renderBuses = () => {
                                 Disponible
                             </span>
                         </div>
- 
+
                         <p class="text-primary fw-bold small mb-1">
                             ${bus.type.toUpperCase()}
                         </p>
- 
+
                         <h3 class="h4 fw-bold">
                             ${bus.name}
                         </h3>
- 
+
                         <p class="text-secondary mb-2">
                             Código: ${bus.id}
                         </p>
- 
+
                         <p class="mb-3">
                             <strong>
                                 ${bus.seats}
                             </strong>
                             pasajeros
                         </p>
- 
+
                         <div class="mb-4">
                             ${buildFeature(bus.feature)}
                         </div>
@@ -258,7 +148,7 @@ const attachBusEvents = () => {
 }
 
 const selectBus = busId => {
-    const selectedBus = buses.find(bus => bus.id === busId)
+    selectedBus = buses.find(bus => bus.id === busId)
     if (!selectedBus) {
         return
     }
@@ -296,4 +186,53 @@ const selectBus = busId => {
         behavior: "smooth"
     })
 }
-renderBuses()
+
+// Funcion Nueva 
+const handleSearch = event => {
+    event.preventDefault()
+    const routeId = routeSelect.value
+    const travelDate = travelDateInput.value
+    const passengers = Number(passengersInput.value)
+    if (!routeId || !travelDate || !passengers) {
+        statusMessage.className = 'alert alert-danger'
+        statusMessage.textContent = 'Completa todos los datos'
+        return
+    }
+    selectedRoute = routes.find(route => route.id === routeId)
+    selectedBus = null
+    selectionSection.classList.add('d-none')
+    const availableBuses = buses.filter(bus => {
+        return bus.status === 'available' && Number(bus.seats) >= passengers
+    })
+    renderBuses(availableBuses)
+}
+
+const initialize = async () => {
+    try {
+        statusMessage.className = 'alert alert-info'
+        statusMessage.textContent = 'Cargando información de la BD...';
+
+        [buses, routes] = await Promise.all([
+            getBuses(),
+            getRoutes()
+        ])
+
+        renderRoutes()
+
+        busContainer.innerHTML = ''
+        busContainer.textContent = `${buses.length} unidades registradas`
+
+        statusMessage.className = 'alert alert-info'
+        statusMessage.textContent = 'Selecciona ruta, fecha y pasajeros para poder buscar...'
+
+    } catch (error) {
+        console.log(error)
+        statusMessage.className = 'alert alert-danger'
+        statusMessage.textContent = 'No fue posible cargar la informacion de la base de datos'
+    }
+}
+
+searchForm.addEventListener('submit', handleSearch)
+
+setMinimumDate()
+initialize()

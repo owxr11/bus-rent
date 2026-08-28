@@ -15,10 +15,6 @@ body {
     background: linear-gradient(135deg, #FFFF 0%, #EEF4FF 100%)
 }
 
-.min-vh-50 {
-    min-height: 50vh;
-}
-
 .bus-hero-icon {
     font-size: clamp(7rem, 15vw, 12rem);
     line-height: 1;
